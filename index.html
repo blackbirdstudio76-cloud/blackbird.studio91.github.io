@@ -33,30 +33,35 @@ main,header,footer{position:relative;z-index:2}
 .glass::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-120%);transition:transform 1s var(--ease);pointer-events:none}
 .glass:hover::after{transform:translateX(120%)}
 
-/* bird */
-svg.bird{overflow:visible}
-svg.bird .lines path{fill:none;stroke:#fff;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
-svg.bird .lines .fe{stroke-opacity:.6;stroke-width:.8}
-.flap .nw{transform-origin:86px 72px;animation:flap 2.6s ease-in-out infinite}
-.flap .fw{transform-origin:76px 66px;animation:flap 2.6s .18s ease-in-out infinite}
-@keyframes flap{50%{transform:rotate(15deg)}}
-.eye{transform-origin:41px 62px;animation:blink 5s infinite}
-@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+/* BLACKBIRD B with a refined wing */
+.brand-mark{overflow:visible;filter:drop-shadow(0 0 8px rgba(255,255,255,.2))}
+.brand-mark .b-main{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.brand-mark .wing-shape{fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.brand-mark .wing-feather{fill:none;stroke:#fff;stroke-width:1.35;stroke-linecap:round;opacity:.58}
+#intro .brand-mark .b-main{stroke-width:1.4;stroke-dasharray:260;stroke-dashoffset:260;animation:drawB 2.25s var(--ease) forwards,thickenB .65s 2.05s ease-out forwards}
+#intro .brand-mark .wing-shape,#intro .brand-mark .wing-feather{stroke-dasharray:180;stroke-dashoffset:180;animation:drawWing 1.05s 1.45s var(--ease) forwards}
+#intro .brand-mark .wing-feather{animation-delay:1.7s}
+.hero-mark{animation:logoFloat 5.5s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes drawB{to{stroke-dashoffset:0}}
+@keyframes thickenB{to{stroke-width:7}}
+@keyframes drawWing{to{stroke-dashoffset:0}}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1deg)}}
 
 #intro{position:fixed;inset:0;z-index:400;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity 1.4s var(--ease),visibility 1.4s,transform 1.4s var(--ease)}
 #intro.done{opacity:0;visibility:hidden;transform:scale(1.08)}
-#intro svg{width:min(74vw,360px);height:auto;filter:drop-shadow(0 0 22px rgba(255,255,255,.35));animation:floaty 4s ease-in-out infinite}
-#intro .lines path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s var(--ease) forwards}
-#intro .fills{opacity:0;animation:fadein 1.6s 1.5s forwards}
+#intro .brand-mark{width:min(38vw,180px);height:auto;filter:drop-shadow(0 0 22px rgba(255,255,255,.35));animation:floaty 4s ease-in-out infinite}
+#intro .brand-mark .b-main{stroke-width:1.4;stroke-dasharray:260;stroke-dashoffset:260;animation:drawB 2.25s var(--ease) forwards,thickenB .65s 2.05s ease-out forwards}
+#intro .brand-mark .b-core{opacity:0;animation:fadein 1.6s 1.5s forwards}
 #intro .word{font-weight:200;letter-spacing:.6em;margin-right:-.6em;font-size:clamp(.9rem,3.4vw,1.3rem);opacity:0;animation:fadein 1.4s 2s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
+@keyframes drawB{to{stroke-dashoffset:0}}
 @keyframes fadein{to{opacity:1}}
 @keyframes floaty{50%{transform:translateY(-10px)}}
 
 header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;direction:ltr;padding:calc(14px + env(safe-area-inset-top,0px)) var(--pad) 0;pointer-events:none}
 header>*{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 12px;border-radius:99px;font-size:.78rem;letter-spacing:.28em;font-weight:400;white-space:nowrap}
-.brand svg{width:46px;height:32px}
+.brand .brand-mark{width:46px;height:38px}
 nav.glass{border-radius:99px;padding:6px}
 nav ul{display:flex;gap:4px;list-style:none;direction:rtl}
 nav a{display:block;padding:8px 20px;border-radius:99px;font-size:.92rem;font-weight:400;transition:background .4s,color .4s}
@@ -71,7 +76,7 @@ nav a.active{background:var(--w);color:#000}
 
 section{padding:clamp(80px,13vw,160px) var(--pad);position:relative}
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:110px}
-.hero-bird{width:clamp(130px,30vw,210px);margin-bottom:10px;animation:floaty 5s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(255,255,255,.3))}
+.hero-mark{width:clamp(110px,25vw,180px);height:auto;margin-bottom:10px;animation:logoFloat 5.5s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(255,255,255,.3))}
 .hero h1{line-height:1.05;perspective:600px}
 .hero h1 .en{display:block;font-weight:200;font-size:clamp(2.1rem,10.5vw,7.8rem);letter-spacing:.1em;margin-right:-.1em;text-shadow:0 0 40px rgba(255,255,255,.25)}
 .hero h1 .en b{font-weight:800;letter-spacing:.16em}
@@ -145,7 +150,15 @@ body.ready .btn.hero-in:hover{transition:transform .4s var(--ease),background .4
 .tg{margin-top:32px;font-size:1.05rem}
 .tg svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
 .hint{margin-top:16px;min-height:1.8em;font-size:.9rem;color:var(--w70)}
-.handle{margin-top:6px;color:var(--w50);letter-spacing:.15em;font-size:.9rem}
+.handle{display:block;margin-top:10px;color:var(--w50);letter-spacing:.08em;font-size:.9rem}
+.idea-form{max-width:620px;margin:28px auto 0;text-align:right;display:grid;gap:10px}
+.idea-form label{font-size:.92rem;color:var(--w70);margin-top:8px}
+.idea-form label small{color:var(--w50)}
+.idea-form input,.idea-form textarea{width:100%;border:1px solid var(--w20);border-radius:15px;background:rgba(0,0,0,.38);color:#fff;padding:13px 16px;font:inherit;outline:none;resize:vertical}
+.idea-form input:focus,.idea-form textarea:focus{border-color:rgba(255,255,255,.7)}
+.idea-form input::placeholder,.idea-form textarea::placeholder{color:rgba(255,255,255,.38)}
+.idea-form .btn{justify-self:center;cursor:pointer}
+.idea-form .hint{font-size:.82rem}
 
 footer{margin:0 var(--pad) calc(26px + env(safe-area-inset-bottom,0px));padding:34px clamp(20px,4vw,48px)}
 .foot{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center}
@@ -173,14 +186,30 @@ footer{margin:0 var(--pad) calc(26px + env(safe-area-inset-bottom,0px));padding:
  nav.open li{opacity:1;transform:none}
  nav.open li:nth-child(2){transition-delay:.08s}nav.open li:nth-child(3){transition-delay:.16s}nav.open li:nth-child(4){transition-delay:.24s}nav.open li:nth-child(5){transition-delay:.32s}
  .grid{grid-template-columns:1fr}.chips{grid-template-columns:1fr}
- .brand{font-size:.68rem;letter-spacing:.2em}.brand svg{width:40px;height:28px}
+ .brand{font-size:.68rem;letter-spacing:.2em}.brand .brand-mark{width:40px;height:34px}
 }
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
  .reveal,.hero-in,.ch{opacity:1;transform:none;filter:none}
- #intro .lines path{stroke-dashoffset:0}#intro .fills,#intro .word{opacity:1}
+ #intro .brand-mark .b-main{stroke-dashoffset:0}#intro .brand-mark .b-core,#intro .word{opacity:1}
 }
+
+/* Arcade mini-game */
+.arcade-intro{max-width:720px;color:var(--w70);font-size:1.02rem;margin-bottom:28px}
+.game-shell{padding:clamp(14px,3vw,28px);max-width:900px;margin:30px auto 0}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.game-stats{display:flex;gap:10px;flex-wrap:wrap}
+.game-stat{padding:8px 16px;border-radius:99px;border:1px solid var(--w20);background:rgba(0,0,0,.25);font-size:.92rem}
+.game-stat b{font-family:Arial,sans-serif;direction:ltr;display:inline-block;margin-right:5px}
+#gameCanvas{display:block;width:100%;height:340px;border-radius:20px;border:1px solid var(--w20);background:radial-gradient(ellipse at 50% 100%,#202020,#070707 68%);touch-action:none;box-shadow:inset 0 0 70px rgba(255,255,255,.045)}
+.game-controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.game-btn{padding:11px 26px;border-radius:99px;border:1px solid var(--w50);transition:background .3s,color .3s,transform .3s}
+.game-btn.primary{background:#fff;color:#000;font-weight:600}.game-btn:hover{transform:translateY(-3px);background:#fff;color:#000}
+.game-help{text-align:center;color:var(--w50);font-size:.85rem;margin-top:12px}
+.game-message{text-align:center;min-height:1.8em;margin-top:12px;color:#fff;font-weight:400}
+@media(max-width:600px){#gameCanvas{height:300px}.game-shell{padding:12px}.game-stat{font-size:.82rem;padding:7px 12px}}
+
 </style>
 </head>
 <body class="locked">
@@ -191,13 +220,17 @@ footer{margin:0 var(--pad) calc(26px + env(safe-area-inset-bottom,0px));padding:
 <div id="cursor" aria-hidden="true"></div>
 
 <div id="intro" role="img" aria-label="BLACKBIRD STUDIO">
- <svg class="bird flap" viewBox="-6 -4 212 144" data-bird aria-hidden="true"></svg>
- <div class="word en">BLACKBIRD</div>
+ <svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="Blackbird B with wing" xmlns="http://www.w3.org/2000/svg"><path class="b-main" d="M29 12V88M29 12H54C78 12 80 42 54 49H29M54 49C82 49 83 88 54 88H29"/>
+<path class="wing-shape" d="M29 48C20 39 13 29 5 13C18 19 29 27 39 39C35 31 31 23 30 16C42 26 49 37 53 48"/>
+<path class="wing-feather" d="M27 43C19 35 13 27 9 20M34 39C28 30 24 24 20 19M41 43C37 34 34 29 31 25"/></svg>
+ <div class="word en">BLACKBIRD STUDIO</div>
 </div>
 
 <header>
  <a href="#home" class="brand glass en" aria-label="BLACKBIRD STUDIO">
-  <svg class="bird" viewBox="-6 -4 212 144" data-bird aria-hidden="true"></svg><span>BLACKBIRD STUDIO</span>
+  <svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="Blackbird B with wing" xmlns="http://www.w3.org/2000/svg"><path class="b-main" d="M29 12V88M29 12H54C78 12 80 42 54 49H29M54 49C82 49 83 88 54 88H29"/>
+<path class="wing-shape" d="M29 48C20 39 13 29 5 13C18 19 29 27 39 39C35 31 31 23 30 16C42 26 49 37 53 48"/>
+<path class="wing-feather" d="M27 43C19 35 13 27 9 20M34 39C28 30 24 24 20 19M41 43C37 34 34 29 31 25"/></svg><span>BLACKBIRD STUDIO</span>
  </a>
  <button class="burger glass" id="burger" aria-label="باز کردن منو" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
  <nav id="nav" class="glass" aria-label="منوی اصلی">
@@ -205,16 +238,20 @@ footer{margin:0 var(--pad) calc(26px + env(safe-area-inset-bottom,0px));padding:
    <li><a href="#home" class="active">خانه</a></li>
    <li><a href="#about">درباره ما</a></li>
    <li><a href="#projects">پروژه‌ها</a></li>
+   <li><a href="#arcade">بازی آنلاین</a></li>
    <li><a href="#members">اعضا</a></li>
    <li><a href="#advertising">تبلیغات</a></li>
-   <li><a href="#contact">ارتباط با ما</a></li>
+   <li><a href="#ideas">ارسال ایده</a></li>
+    <li><a href="#contact">ارتباط با ما</a></li>
   </ul>
  </nav>
 </header>
 
 <main>
  <section class="hero" id="home">
-  <svg class="bird flap hero-bird" viewBox="-6 -4 212 144" data-bird aria-hidden="true"></svg>
+  <svg class="brand-mark hero-mark" viewBox="0 0 100 100" role="img" aria-label="Blackbird B with wing" xmlns="http://www.w3.org/2000/svg"><path class="b-main" d="M29 12V88M29 12H54C78 12 80 42 54 49H29M54 49C82 49 83 88 54 88H29"/>
+<path class="wing-shape" d="M29 48C20 39 13 29 5 13C18 19 29 27 39 39C35 31 31 23 30 16C42 26 49 37 53 48"/>
+<path class="wing-feather" d="M27 43C19 35 13 27 9 20M34 39C28 30 24 24 20 19M41 43C37 34 34 29 31 25"/></svg>
   <h1 aria-label="BLACKBIRD STUDIO">
    <span class="en" id="t1"></span>
    <span class="en"><b id="t2"></b></span>
@@ -293,6 +330,25 @@ footer{margin:0 var(--pad) calc(26px + env(safe-area-inset-bottom,0px));padding:
   </div>
  </section>
 
+
+ <section id="arcade">
+  <div class="wrap">
+   <span class="kicker glass reveal"><i></i>BLACKBIRD ARCADE</span>
+   <h2 class="title reveal d1">یک بازی کوچک؛ همین‌جا بازی کن.</h2>
+   <p class="arcade-intro reveal d2">ستاره‌های نورانی را جمع کن و تا پایان زمان، رکوردت را بالا ببر. سبد را با لمس و کشیدن روی صفحه یا کلیدهای جهت‌دار حرکت بده.</p>
+   <div class="game-shell glass reveal">
+    <div class="game-top">
+     <div><strong class="en">STAR CATCHER</strong><div class="game-help" style="text-align:right;margin-top:2px">شکارچی ستاره‌ها</div></div>
+     <div class="game-stats"><div class="game-stat">امتیاز <b id="gameScore">0</b></div><div class="game-stat">زمان <b id="gameTime">30</b></div><div class="game-stat">رکورد <b id="gameBest">0</b></div></div>
+    </div>
+    <canvas id="gameCanvas" width="900" height="420" aria-label="بازی شکارچی ستاره‌ها"></canvas>
+    <div class="game-controls"><button class="game-btn primary" id="gameStart">شروع بازی</button><button class="game-btn" id="gameReset">شروع دوباره</button></div>
+    <p class="game-message" id="gameMessage" aria-live="polite">برای شروع آماده‌ای؟ ستاره‌ها منتظرن.</p>
+    <p class="game-help">کامپیوتر: کلیدهای ← و → یا A و D &nbsp; | &nbsp; موبایل: سبد را روی صفحه بکش</p>
+   </div>
+  </div>
+ </section>
+
  <section id="members">
   <div class="wrap">
    <span class="kicker glass reveal"><i></i>اعضا</span>
@@ -316,11 +372,30 @@ footer{margin:0 var(--pad) calc(26px + env(safe-area-inset-bottom,0px));padding:
   </div>
  </section>
 
- <section class="contact" id="contact">
+ 
+  <section id="ideas" class="contact">
+   <div class="box glass reveal">
+    <span class="kicker glass"><i></i>ایده‌های شما</span>
+    <h2 class="title">ایده‌ات رو با ما به اشتراک بذار</h2>
+    <p>هر فکر تازه‌ای می‌تونه شروع یک اتفاق بزرگ باشه. ایده‌ات رو برامون بنویس؛ مشتاق خوندنش هستیم.</p>
+    <form id="ideaForm" class="idea-form">
+     <label for="ideaName">نام یا نام مستعار <small>(اختیاری)</small></label>
+     <input id="ideaName" name="name" type="text" maxlength="70" placeholder="مثلاً: یک بازیکن علاقه‌مند">
+     <label for="ideaSubject">موضوع ایده</label>
+     <input id="ideaSubject" name="subject" type="text" maxlength="100" required placeholder="ایده درباره چه چیزی است؟">
+     <label for="ideaText">توضیحات ایده</label>
+     <textarea id="ideaText" name="message" rows="5" maxlength="1800" required placeholder="ایده‌ات رو اینجا بنویس..."></textarea>
+     <button class="btn glass" type="submit">ارسال ایده</button>
+     <p class="hint" id="ideaHint" role="status">با زدن دکمه، برنامه ایمیل دستگاهت برای ارسال پیام باز می‌شه.</p>
+    </form>
+   </div>
+  </section>
+
+  <section class="contact" id="contact">
   <div class="box glass reveal">
    <span class="kicker glass"><i></i>ارتباط با ما</span>
    <h2 class="title">با ما در تماس باش</h2>
-   <p>فعلاً راه ارتباط با استودیو از طریق تلگرام است. برای همکاری، پیشنهاد یا هر سؤالی پیام بده.</p>
+   <p>برای همکاری، پیشنهاد یا هر سؤالی می‌تونی از طریق تلگرام یا ایمیل با ما در ارتباط باشی.</p>
    <a href="#" class="btn glass tg" id="tgBtn" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L2.5 10.4l5.6 2L10 19l3-3.6 5 3.8z"/><path d="M8.1 12.4L21 3"/></svg>تلگرام</a>
    <div class="hint" id="tgHint" role="status"></div>
    <div class="handle en" id="tgHandle"></div>
@@ -330,7 +405,9 @@ footer{margin:0 var(--pad) calc(26px + env(safe-area-inset-bottom,0px));padding:
 
 <footer class="glass">
  <div class="foot">
-  <a href="#home" class="brand en" aria-label="بازگشت به بالا"><svg class="bird" viewBox="-6 -4 212 144" data-bird aria-hidden="true"></svg><span>BLACKBIRD STUDIO</span></a>
+  <a href="#home" class="brand en" aria-label="بازگشت به بالا"><svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="Blackbird B with wing" xmlns="http://www.w3.org/2000/svg"><path class="b-main" d="M29 12V88M29 12H54C78 12 80 42 54 49H29M54 49C82 49 83 88 54 88H29"/>
+<path class="wing-shape" d="M29 48C20 39 13 29 5 13C18 19 29 27 39 39C35 31 31 23 30 16C42 26 49 37 53 48"/>
+<path class="wing-feather" d="M27 43C19 35 13 27 9 20M34 39C28 30 24 24 20 19M41 43C37 34 34 29 31 25"/></svg><span>BLACKBIRD STUDIO</span></a>
   <ul>
    <li><a href="#home">خانه</a></li><li><a href="#about">درباره ما</a></li><li><a href="#projects">پروژه‌ها</a></li><li><a href="#members">اعضا</a></li><li><a href="#advertising">تبلیغات</a></li><li><a href="#contact">ارتباط با ما</a></li><li><a href="#" class="tg-foot">تلگرام</a></li>
   </ul>
@@ -350,23 +427,7 @@ if (lite) document.documentElement.classList.add("lite");
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-/* Bird: one definition drawn everywhere (same identity) */
-(function bird() {
-  const S = [
-    ["M76 66C68 42 74 22 94 2C98 20 106 30 102 46C104 56 100 62 96 68Z", .14, "fw"],
-    ["M104 88L190 126L152 130L100 100Z", .35, ""],
-    ["M34 64C56 54 84 58 104 70C124 82 146 98 186 122C150 116 126 110 104 102C80 96 50 90 34 64Z", .92, ""],
-    ["M29 64a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z", .95, ""],
-    ["M6 62L30 55L30 71Z", .95, ""],
-    ["M86 72C90 44 108 20 146 4C142 22 148 30 140 44C142 54 136 62 128 70C116 78 100 78 86 72Z", .22, "nw"]
-  ];
-  const F = ["M90 70L142 10", "M96 72L144 28", "M104 75L140 44", "M114 76L132 58"];
-  const fills = S.map(s => `<path d="${s[0]}" fill="#fff" fill-opacity="${s[1]}" class="${s[2]}"/>`).join("");
-  const lines = S.map(s => `<path d="${s[0]}" pathLength="1" class="${s[2]}"/>`).join("") +
-    F.map(d => `<path d="${d}" pathLength="1" class="fe nw"/>`).join("");
-  const html = `<g class="fills">${fills}</g><g class="lines">${lines}</g><circle class="eye" cx="41" cy="62" r="2.6" fill="#000"/>`;
-  $$("[data-bird]").forEach(s => s.innerHTML = html);
-})();
+/* The same animated B monogram is embedded in each brand location. */
 
 /* Hero title letters */
 function split(el, txt, start) {
@@ -500,6 +561,52 @@ $$("[data-more]").forEach(b => b.addEventListener("click", () => { const panel =
   document.addEventListener("mouseleave", () => c.classList.remove("show"));
   $$("a,button").forEach(el => { el.addEventListener("mouseenter", () => c.classList.add("big")); el.addEventListener("mouseleave", () => c.classList.remove("big")); });
   (function loop() { cx += (x - cx) * .2; cy += (y - cy) * .2; c.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
+})();
+
+
+/* Idea form: opens the visitor's email app with a prepared message. */
+(function ideaForm(){
+ const form=$("#ideaForm"); if(!form) return;
+ form.addEventListener("submit", e=>{
+  e.preventDefault();
+  const name=$("#ideaName").value.trim() || "بدون نام";
+  const subject=$("#ideaSubject").value.trim();
+  const message=$("#ideaText").value.trim();
+  if(!subject || !message) return;
+  const body=`نام: ${name}\n\nموضوع: ${subject}\n\nایده:\n${message}`;
+  const url=`mailto:blackbirdstudio76@gmail.com?subject=${encodeURIComponent("ایده جدید برای بلک‌برد: "+subject)}&body=${encodeURIComponent(body)}`;
+  $("#ideaHint").textContent="برنامه ایمیل باز می‌شود؛ ارسال نهایی را از داخل ایمیل تأیید کن.";
+  location.href=url;
+ });
+})();
+
+/* STAR CATCHER mini-game: self-contained, keyboard + touch */
+(function arcade(){
+ const canvas=$("#gameCanvas"); if(!canvas) return;
+ const ctx=canvas.getContext("2d"), scoreEl=$("#gameScore"), timeEl=$("#gameTime"), bestEl=$("#gameBest"), msg=$("#gameMessage");
+ const startBtn=$("#gameStart"), resetBtn=$("#gameReset");
+ let W=900,H=420, dpr=1, running=false, ended=false, score=0, time=30, last=0, spawn=0, items=[], raf=0;
+ const player={x:450,y:370,w:112,h:18}; const keys={left:false,right:false}; let pointerDown=false;
+ let best=0; try{best=Number(localStorage.getItem("bb_star_best")||0)}catch(e){} bestEl.textContent=best;
+ function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);W=r.width;H=r.height;ctx.setTransform(dpr,0,0,dpr,0,0);player.y=H-34;player.x=Math.min(Math.max(player.x,player.w/2),W-player.w/2);draw(0)}
+ function reset(){cancelAnimationFrame(raf);running=false;ended=false;score=0;time=30;last=0;spawn=0;items=[];player.x=W/2;scoreEl.textContent='0';timeEl.textContent='30';msg.textContent='برای شروع آماده‌ای؟ ستاره‌ها منتظرن.';startBtn.disabled=false;startBtn.textContent='شروع بازی';draw(0)}
+ function start(){if(running)return;if(ended)reset();running=true;ended=false;last=0;startBtn.disabled=true;startBtn.textContent='در حال بازی…';msg.textContent='بگیرشون!';raf=requestAnimationFrame(loop)}
+ function finish(){running=false;ended=true;startBtn.disabled=false;startBtn.textContent='بازی دوباره';msg.textContent=score>best?'رکورد جدید! عالی بود!':'زمان تموم شد؛ دوباره تلاش کن و رکوردت رو بشکن.';if(score>best){best=score;bestEl.textContent=best;try{localStorage.setItem('bb_star_best',String(best))}catch(e){}}}
+ function addItem(){const star=Math.random()>.16;items.push({x:18+Math.random()*(W-36),y:-20,r:star?7+Math.random()*5:8,vy:star?105+Math.random()*95:125+Math.random()*90,star,rot:Math.random()*6.28})}
+ function draw(t){ctx.clearRect(0,0,W,H);const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,255,255,.015)');g.addColorStop(1,'rgba(255,255,255,.055)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  for(let i=0;i<34;i++){const x=(i*97+31)%W,y=(i*53+17)%H;ctx.globalAlpha=.12+.12*Math.sin(t/700+i);ctx.fillStyle='#fff';ctx.fillRect(x,y,2,2)}ctx.globalAlpha=1;
+  items.forEach(o=>{ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.rot);ctx.shadowBlur=o.star?18:10;ctx.shadowColor=o.star?'#fff':'#777';ctx.fillStyle=o.star?'#fff':'#888';if(o.star){ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?o.r*.42:o.r;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill()}else{ctx.beginPath();ctx.arc(0,0,o.r,0,Math.PI*2);ctx.fill()}ctx.restore()});
+  ctx.save();ctx.translate(player.x,player.y);ctx.shadowBlur=22;ctx.shadowColor='rgba(255,255,255,.55)';ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(-player.w/2,-player.h/2,player.w,player.h,9);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='rgba(0,0,0,.85)';ctx.fillRect(-player.w/2+12,-player.h/2+5,player.w-24,3);ctx.restore();
+ }
+ function loop(now){if(!running)return;if(!last)last=now;const dt=Math.min((now-last)/1000,.04);last=now;time=Math.max(0,time-dt);spawn+=dt;if(spawn>.58){spawn=0;addItem()}if(keys.left)player.x-=330*dt;if(keys.right)player.x+=330*dt;player.x=Math.max(player.w/2,Math.min(W-player.w/2,player.x));
+  for(let i=items.length-1;i>=0;i--){const o=items[i];o.y+=o.vy*dt;o.rot+=dt*(o.star?1.4:-1);if(o.y>player.y-20&&o.y<player.y+18&&Math.abs(o.x-player.x)<player.w/2+o.r){if(o.star)score+=10;else score=Math.max(0,score-5);items.splice(i,1);scoreEl.textContent=score;continue}if(o.y>H+30)items.splice(i,1)}
+  timeEl.textContent=Math.ceil(time);draw(now);if(time<=0){finish();draw(now);return}raf=requestAnimationFrame(loop)}
+ function pos(e){const r=canvas.getBoundingClientRect();player.x=Math.max(player.w/2,Math.min(W-player.w/2,e.clientX-r.left))}
+ canvas.addEventListener('pointerdown',e=>{pointerDown=true;canvas.setPointerCapture?.(e.pointerId);pos(e)});canvas.addEventListener('pointermove',e=>{if(pointerDown)pos(e)});canvas.addEventListener('pointerup',()=>pointerDown=false);canvas.addEventListener('pointercancel',()=>pointerDown=false);
+ addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','a','A','d','D'].includes(e.key)){if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=true;else keys.right=true;e.preventDefault()}});
+ addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=false;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=false});
+ startBtn.addEventListener('click',start);resetBtn.addEventListener('click',reset);document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){running=false;startBtn.disabled=false;startBtn.textContent='ادامه بازی';msg.textContent='بازی متوقف شد؛ هر وقت آماده‌ای ادامه بده.'}});const oldStart=start;startBtn.addEventListener('click',()=>{if(!running&&time<30&&time>0){start()}});
+ if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas);else addEventListener('resize',resize);resize();
 })();
 
 $("#year").textContent = new Date().getFullYear().toLocaleString("fa-IR", { useGrouping: false });
